@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoGuard • Earth First</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap');
+        
+        :root {
+            --primary: 16 185 129;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .material-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .material-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.55)), url('https://picsum.photos/id/1015/2000/1200');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: rgb(16 185 129);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .fab {
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: rgb(16 185 129);
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+<body class="tail-container bg-zinc-50 text-zinc-900">
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b border-zinc-100 fixed w-full z-50 shadow-sm">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-8 py-5 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-10 h-10 bg-emerald-600 rounded-2xl flex items-center justify-center text-white text-2xl shadow-inner">
+                        🌍
+                    </div>
+                    <div>
+                        <span class="font-bold text-2xl tracking-tighter text-emerald-700">EcoGuard</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#mission" onclick="closeMobileMenu()" class="nav-link text-zinc-600 hover:text-emerald-700 transition-colors">Mission</a>
+                    <a href="#campaigns" onclick="closeMobileMenu()" class="nav-link text-zinc-600 hover:text-emerald-700 transition-colors">Campaigns</a>
+                    <a href="#impact" onclick="closeMobileMenu()" class="nav-link text-zinc-600 hover:text-emerald-700 transition-colors">Impact</a>
+                    <a href="#involve" onclick="closeMobileMenu()" class="nav-link text-zinc-600 hover:text-emerald-700 transition-colors">Get Involved</a>
+                </div>
+
+                <div class="flex items-center gap-x-4">
+                    <button onclick="donateNow()" 
+                            class="hidden sm:flex items-center gap-x-2 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 rounded-3xl font-medium text-sm transition-all active:scale-95">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>DONATE</span>
+                    </button>
+                    
+                    <!-- Mobile Hamburger -->
+                    <button id="mobile-menu-button"
+                            class="md:hidden w-11 h-11 flex items-center justify-center text-2xl text-zinc-700 hover:bg-zinc-100 rounded-2xl transition-colors">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-8 py-6 flex flex-col gap-y-5 text-lg font-medium">
+                <a href="#mission" onclick="closeMobileMenu()" class="py-2 text-zinc-700">Our Mission</a>
+                <a href="#campaigns" onclick="closeMobileMenu()" class="py-2 text-zinc-700">Campaigns</a>
+                <a href="#impact" onclick="closeMobileMenu()" class="py-2 text-zinc-700">Our Impact</a>
+                <a href="#involve" onclick="closeMobileMenu()" class="py-2 text-zinc-700">Get Involved</a>
+                <div class="pt-4">
+                    <button onclick="donateNow();closeMobileMenu()" 
+                            class="w-full bg-emerald-600 text-white py-4 rounded-3xl font-semibold flex items-center justify-center gap-x-3">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                        DONATE NOW
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg h-screen flex items-center text-white pt-16">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-x-2 bg-white/20 backdrop-blur-md px-5 py-2 rounded-3xl text-sm font-medium mb-6">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    LIVE: 47,892 people taking action right now
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold leading-none tracking-tighter mb-6">
+                    The Earth<br>doesn't need<br>saving.<br><span class="text-emerald-400">We do.</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-white/90 max-w-md mb-10">
+                    Join 1.4 million advocates fighting for climate justice, clean oceans, and a livable planet.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="document.getElementById('involve').scrollIntoView({ behavior: 'smooth' })" 
+                            class="bg-white text-emerald-700 hover:bg-emerald-50 px-10 py-5 rounded-3xl font-semibold text-lg flex items-center gap-x-3 transition-all active:scale-95 shadow-xl">
+                        <i class="fa-solid fa-leaf"></i>
+                        TAKE ACTION
+                    </button>
+                    
+                    <button onclick="document.getElementById('campaigns').scrollIntoView({ behavior: 'smooth' })" 
+                            class="border-2 border-white/80 hover:bg-white/10 px-8 py-5 rounded-3xl font-medium text-lg transition-all">
+                        SEE CAMPAIGNS
+                    </button>
+                </div>
+                
+                <div class="mt-16 flex items-center gap-x-8 text-sm">
+                    <div class="flex -space-x-4">
+                        <img src="https://picsum.photos/id/64/64/64" alt="" class="w-8 h-8 rounded-2xl ring-2 ring-white object-cover">
+                        <img src="https://picsum.photos/id/201/64/64" alt="" class="w-8 h-8 rounded-2xl ring-2 ring-white object-cover">
+                        <img src="https://picsum.photos/id/251/64/64" alt="" class="w-8 h-8 rounded-2xl ring-2 ring-white object-cover">
+                    </div>
+                    <div class="text-white/80 text-sm leading-tight">
+                        Trusted by activists in<br>
+                        <span class="font-semibold text-white">142 countries</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 hidden md:flex flex-col items-center gap-y-2 text-white/60">
+            <div class="text-xs tracking-widest">SCROLL TO EXPLORE</div>
+            <i class="fa-solid fa-chevron-down text-2xl animate-bounce"></i>
+        </div>
+
+        <!-- Floating badge -->
+        <div class="absolute bottom-12 right-12 bg-white/90 text-emerald-800 backdrop-blur-lg px-6 py-4 rounded-3xl shadow-2xl hidden lg:flex items-center gap-x-4">
+            <div class="text-4xl">🌱</div>
+            <div>
+                <div class="font-semibold">This month we planted</div>
+                <div class="text-3xl font-bold text-emerald-600">184,920</div>
+                <div class="text-xs tracking-wider">trees in the Amazon</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MISSION -->
+    <section id="mission" class="py-24 bg-white">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <!-- Left text -->
+                <div class="md:col-span-5">
+                    <div class="sticky top-28">
+                        <span class="inline-block px-4 py-1.5 bg-emerald-100 text-emerald-700 text-xs font-semibold tracking-widest rounded-3xl">OUR MISSION</span>
+                        <h2 class="text-5xl font-bold tracking-tighter leading-none mt-6 mb-8">
+                            Science-led.<br>People-powered.<br>Planet-first.
+                        </h2>
+                        <div class="prose prose-zinc max-w-none text-lg">
+                            <p>EcoGuard is a global movement of scientists, indigenous leaders, youth activists and everyday people working to end the climate crisis and protect the rights of nature.</p>
+                            <p>We don't just protest — we win real policy victories, restore ecosystems, and hold corporations accountable.</p>
+                        </div>
+                        
+                        <div class="flex items-center gap-x-6 mt-12">
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-px h-12 bg-emerald-200"></div>
+                                <div>
+                                    <div class="font-mono text-4xl font-bold text-emerald-600">2024</div>
+                                    <div class="text-xs uppercase tracking-widest">Year of the turning point</div>
+                                </div>
+                            </div>
+                            <a href="#" onclick="event.preventDefault(); alert('Thank you for wanting to learn more! In the real site this would open our full manifesto.')" 
+                               class="text-emerald-600 font-medium flex items-center gap-x-2 hover:gap-x-3 transition-all">
+                                READ OUR MANIFESTO
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right visual -->
+                <div class="md:col-span-7">
+                    <div class="material-card bg-zinc-900 rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://picsum.photos/id/1016/1200/800" alt="Amazon rainforest restoration" 
+                             class="w-full h-auto object-cover">
+                        <div class="p-8 text-white">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="uppercase text-emerald-400 text-xs font-semibold tracking-widest">CURRENT PROJECT</div>
+                                    <div class="text-2xl font-semibold mt-1">Amazon Corridor Restoration</div>
+                                </div>
+                                <div class="bg-emerald-600 text-white text-xs px-4 py-2 rounded-2xl font-medium">82% FUNDED</div>
+                            </div>
+                            <div class="mt-6 h-2 bg-zinc-800 rounded-full overflow-hidden">
+                                <div class="h-full w-[82%] bg-gradient-to-r from-emerald-400 to-teal-400"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAMPAIGNS -->
+    <section id="campaigns" class="py-24 bg-zinc-100">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <span class="px-5 py-2 bg-white rounded-3xl text-sm font-semibold text-emerald-600">ACTIVE CAMPAIGNS</span>
+                    <h2 class="text-5xl font-bold tracking-tighter mt-4">Where your voice matters most</h2>
+                </div>
+                <a href="#" onclick="event.preventDefault(); alert('All 27 campaigns would be listed here in the full version.')" 
+                   class="hidden md:flex items-center gap-x-2 text-emerald-600 font-medium mt-6 md:mt-0">
+                    VIEW ALL 27 CAMPAIGNS 
+                    <span class="text-xl">→</span>
+                </a>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="material-card bg-white rounded-3xl overflow-hidden">
+                    <div class="h-56 bg-[url('https://picsum.photos/id/1018/800/600')] bg-cover relative">
+                        <div class="absolute top-4 left-4 bg-white/90 text-xs font-semibold px-4 py-2 rounded-2xl flex items-center gap-x-2">
+                            <i class="fa-solid fa-fire"></i>
+                            CLIMATE
+                        </div>
+                    </div>
+                    <div class="p-7">
+                        <h3 class="font-semibold text-2xl leading-none">Keep Fossil Fuels in the Ground</h3>
+                        <p class="text-zinc-600 mt-4 text-[15px] leading-relaxed">
+                            Stopping new oil, gas and coal projects worldwide. We just blocked 14 new pipelines.
+                        </p>
+                        <div class="mt-8 flex justify-between items-center">
+                            <div class="text-xs">
+                                <div class="text-emerald-500 font-medium">142k signatures this month</div>
+                            </div>
+                            <button onclick="signPetition(this)" 
+                                    class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-3xl text-sm font-medium transition-all">
+                                SIGN PETITION
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="material-card bg-white rounded-3xl overflow-hidden">
+                    <div class="h-56 bg-[url('https://picsum.photos/id/133/800/600')] bg-cover relative">
+                        <div class="absolute top-4 left-4 bg-white/90 text-xs font-semibold px-4 py-2 rounded-2xl flex items-center gap-x-2">
+                            <i class="fa-solid fa-tree"></i>
+                            FORESTS
+                        </div>
+                    </div>
+                    <div class="p-7">
+                        <h3 class="font-semibold text-2xl leading-none">Reforest the Amazon</h3>
+                        <p class="text-zinc-600 mt-4 text-[15px] leading-relaxed">
+                            Planting 1 million trees with Indigenous communities. 412,000 already in the ground.
+                        </p>
+                        <div class="mt-8 flex justify-between items-center">
+                            <div class="text-xs">
+                                <div class="text-emerald-500 font-medium">92% of goal reached</div>
+                            </div>
+                            <button onclick="window.open('https://gofund.me/example', '_blank')" 
+                                    class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-3xl text-sm font-medium transition-all">
+                                PLANT A TREE
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="material-card bg-white rounded-3xl overflow-hidden">
+                    <div class="h-56 bg-[url('https://picsum.photos/id/201/800/600')] bg-cover relative">
+                        <div class="absolute top-4 left-4 bg-white/90 text-xs font-semibold px-4 py-2 rounded-2xl flex items-center gap-x-2">
+                            <i class="fa-solid fa-droplet"></i>
+                            OCEANS
+                        </div>
+                    </div>
+                    <div class="p-7">
+                        <h3 class="font-semibold text-2xl leading-none">Plastic-Free Seas</h3>
+                        <p class="text-zinc-600 mt-4 text-[15px] leading-relaxed">
+                            Banning single-use plastics in 23 countries. 8.4 billion pieces of plastic removed from oceans.
+                        </p>
+                        <div class="mt-8 flex justify-between items-center">
+                            <div class="text-xs">
+                                <div class="text-emerald-500 font-medium">Next target: India</div>
+                            </div>
+                            <button onclick="signPetition(this)" 
+                                    class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-3xl text-sm font-medium transition-all">
+                                JOIN CAMPAIGN
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="material-card bg-white rounded-3xl overflow-hidden">
+                    <div class="h-56 bg-[url('https://picsum.photos/id/251/800/600')] bg-cover relative">
+                        <div class="absolute top-4 left-4 bg-white/90 text-xs font-semibold px-4 py-2 rounded-2xl flex items-center gap-x-2">
+                            <i class="fa-solid fa-paw"></i>
+                            WILDLIFE
+                        </div>
+                    </div>
+                    <div class="p-7">
+                        <h3 class="font-semibold text-2xl leading-none">Save the Last Rhinos</h3>
+                        <p class="text-zinc-600 mt-4 text-[15px] leading-relaxed">
+                            Protecting 87 critically endangered species through community ranger programs.
+                        </p>
+                        <div class="mt-8 flex justify-between items-center">
+                            <div class="text-xs">
+                                <div class="text-emerald-500 font-medium">Only 2,400 left</div>
+                            </div>
+                            <button onclick="signPetition(this)" 
+                                    class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-3xl text-sm font-medium transition-all">
+                                BECOME A GUARDIAN
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section id="impact" class="py-24 bg-emerald-700 text-white">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="grid md:grid-cols-12 gap-y-16">
+                <div class="md:col-span-5">
+                    <span class="uppercase text-emerald-300 text-sm font-semibold tracking-[2px]">REAL RESULTS</span>
+                    <h2 class="text-5xl font-bold tracking-tighter mt-5 leading-none">Every action counts.<br>Here’s proof.</h2>
+                </div>
+                
+                <div class="md:col-span-7 grid grid-cols-2 gap-8">
+                    <!-- Stat 1 -->
+                    <div class="bg-white/10 backdrop-blur-xl rounded-3xl p-8">
+                        <div id="stat1" class="stat-number text-7xl font-bold text-white">1420000</div>
+                        <div class="text-emerald-200 mt-2">Activists worldwide</div>
+                        <div class="h-px bg-white/20 my-6"></div>
+                        <div class="flex items-center text-xs uppercase tracking-widest gap-x-4">
+                            <div class="flex-1 h-1 bg-emerald-400 rounded"></div>
+                            <span>+184k this year</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Stat 2 -->
+                    <div class="bg-white/10 backdrop-blur-xl rounded-3xl p-8">
+                        <div id="stat2" class="stat-number text-7xl font-bold text-white">184920</div>
+                        <div class="text-emerald-200 mt-2">Trees planted this month</div>
+                        <div class="h-px bg-white/20 my-6"></div>
+                        <div class="flex items-center text-xs uppercase tracking-widest gap-x-4">
+                            <div class="flex-1 h-1 bg-emerald-400 rounded"></div>
+                            <span>Amazon + Congo</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Stat 3 -->
+                    <div class="bg-white/10 backdrop-blur-xl rounded-3xl p-8">
+                        <div id="stat3" class="stat-number text-7xl font-bold text-white">412</div>
+                        <div class="text-emerald-200 mt-2">Laws &amp; policies changed</div>
+                        <div class="h-px bg-white/20 my-6"></div>
+                        <div class="flex items-center text-xs uppercase tracking-widest gap-x-4">
+                            <div class="flex-1 h-1 bg-emerald-400 rounded"></div>
+                            <span>Since 2022</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Stat 4 -->
+                    <div class="bg-white/10 backdrop-blur-xl rounded-3xl p-8">
+                        <div id="stat4" class="stat-number text-7xl font-bold text-white">8420000000</div>
+                        <div class="text-emerald-200 mt-2">Pieces of plastic removed</div>
+                        <div class="h-px bg-white/20 my-6"></div>
+                        <div class="flex items-center text-xs uppercase tracking-widest gap-x-4">
+                            <div class="flex-1 h-1 bg-emerald-400 rounded"></div>
+                            <span>From 9 oceans</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GET INVOLVED -->
+    <section id="involve" class="py-24 bg-white">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="text-center mb-16">
+                <span class="px-6 py-2.5 text-xs font-bold bg-emerald-100 text-emerald-700 rounded-3xl">YOUR NEXT STEP</span>
+                <h2 class="text-5xl font-bold tracking-tighter mt-6">There are many ways to help.<br>Pick one.</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Option 1 -->
+                <div onclick="showVolunteerModal()" class="group cursor-pointer material-card bg-white border border-transparent hover:border-emerald-200 rounded-3xl p-8 transition-all">
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-3xl mb-8 group-hover:scale-110 transition-transform">🧑‍🤝‍🧑</div>
+                    <h3 class="text-2xl font-semibold">Volunteer locally</h3>
+                    <p class="mt-3 text-zinc-600">Join weekend cleanups, tree plantings, and community education events near you.</p>
+                    <div class="mt-8 text-emerald-600 font-medium text-sm flex items-center gap-x-2">
+                        FIND EVENTS NEAR ME 
+                        <span class="text-xl transition-transform group-hover:translate-x-1">→</span>
+                    </div>
+                </div>
+                
+                <!-- Option 2 -->
+                <div onclick="window.location.href='#newsletter'" class="group cursor-pointer material-card bg-white border border-transparent hover:border-emerald-200 rounded-3xl p-8 transition-all">
+                    <div class="w-14 h-14 bg-sky-100 text-sky-600 rounded-2xl flex items-center justify-center text-3xl mb-8 group-hover:scale-110 transition-transform">✉️</div>
+                    <h3 class="text-2xl font-semibold">Stay informed</h3>
+                    <p class="mt-3 text-zinc-600">Weekly science-backed updates and urgent action alerts directly to your inbox.</p>
+                    <div class="mt-8 text-emerald-600 font-medium text-sm flex items-center gap-x-2">
+                        SUBSCRIBE FREE 
+                        <span class="text-xl transition-transform group-hover:translate-x-1">→</span>
+                    </div>
+                </div>
+                
+                <!-- Option 3 -->
+                <div onclick="donateNow()" class="group cursor-pointer material-card bg-gradient-to-br from-emerald-600 to-teal-600 text-white rounded-3xl p-8 transition-all relative overflow-hidden">
+                    <div class="absolute top-6 right-6 text-6xl opacity-20">💰</div>
+                    <div class="w-14 h-14 bg-white/20 backdrop-blur rounded-2xl flex items-center justify-center text-3xl mb-8">❤️</div>
+                    <h3 class="text-2xl font-semibold">Fund the movement</h3>
+                    <p class="mt-3 text-white/80">Every dollar goes straight to campaigns, legal defense, and ecosystem restoration.</p>
+                    <div class="mt-12 bg-white/20 hover:bg-white/30 transition-colors w-fit px-7 py-4 rounded-3xl text-sm font-semibold flex items-center gap-x-3">
+                        DONATE SECURELY
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <div id="newsletter" class="bg-zinc-900 py-20">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="max-w-md mx-auto text-center">
+                <h2 class="text-white text-4xl font-bold tracking-tighter">Never miss an earth-saving moment</h2>
+                <p class="text-zinc-400 mt-4">Weekly digest. No spam. Unsubscribe anytime.</p>
+                
+                <form onsubmit="subscribeNewsletter(event)" class="mt-10">
+                    <div class="flex">
+                        <input id="email-input" type="email" placeholder="your@email.com" 
+                               class="flex-1 bg-zinc-800 border border-zinc-700 focus:border-emerald-500 rounded-l-3xl px-7 py-6 outline-none text-white">
+                        <button type="submit"
+                                class="bg-emerald-500 hover:bg-emerald-400 transition-colors px-10 rounded-r-3xl font-semibold text-sm">
+                            JOIN
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="text-[10px] text-zinc-500 mt-6 tracking-widest">JOIN 1,392,481 OTHERS</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-950 text-zinc-400">
+        <div class="max-w-screen-2xl mx-auto px-8 pt-20 pb-12">
+            <div class="grid md:grid-cols-12 gap-y-16">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-x-3 text-white">
+                        <div class="w-9 h-9 bg-emerald-600 rounded-2xl flex items-center justify-center text-3xl">🌍</div>
+                        <span class="font-bold text-3xl tracking-tighter">EcoGuard</span>
+                    </div>
+                    <p class="mt-6 max-w-xs text-zinc-500">
+                        A 501(c)(3) nonprofit. EIN 47-3928471. 
+                        We are 100% donor-funded.
+                    </p>
+                    
+                    <div class="flex gap-x-5 mt-10">
+                        <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-x-twitter text-2xl"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-instagram text-2xl"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-threads text-2xl"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-tiktok text-2xl"></i></a>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-2">
+                    <div class="uppercase text-xs tracking-widest mb-6 text-zinc-500">Organization</div>
+                    <div class="space-y-3 text-sm">
+                        <div><a href="#" class="hover:text-white">About Us</a></div>
+                        <div><a href="#" class="hover:text-white">Our Team</a></div>
+                        <div><a href="#" class="hover:text-white">Annual Report</a></div>
+                        <div><a href="#" class="hover:text-white">Transparency</a></div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-2">
+                    <div class="uppercase text-xs tracking-widest mb-6 text-zinc-500">Take Action</div>
+                    <div class="space-y-3 text-sm">
+                        <div><a href="#" class="hover:text-white">Petitions</a></div>
+                        <div><a href="#" class="hover:text-white">Volunteer</a></div>
+                        <div><a href="#" class="hover:text-white">Corporate Accountability</a></div>
+                        <div><a href="#" class="hover:text-white">Youth Climate Network</a></div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-3">
+                    <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6">
+                        <div class="text-white text-sm font-medium">Tax-deductible donations are welcomed.</div>
+                        <button onclick="donateNow()" 
+                                class="mt-6 w-full py-6 bg-white text-zinc-950 rounded-3xl font-semibold text-sm flex items-center justify-center gap-x-3 hover:bg-emerald-50">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                            GIVE TODAY
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-zinc-800 mt-20 pt-8 text-xs flex flex-col md:flex-row justify-between items-center gap-y-4">
+                <div>© 2026 EcoGuard Foundation. All rights reserved.</div>
+                <div class="flex gap-x-6 text-[10px]">
+                    <a href="#" class="hover:text-white">Privacy</a>
+                    <a href="#" class="hover:text-white">Legal</a>
+                    <a href="#" class="hover:text-white">Press</a>
+                </div>
+                <div class="text-emerald-700 font-medium">MADE FOR THE PLANET</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING ACTION BUTTON -->
+    <button onclick="donateNow()" 
+            class="fab fixed bottom-8 right-8 w-16 h-16 bg-emerald-600 hover:bg-emerald-700 rounded-full flex items-center justify-center text-white text-3xl shadow-2xl z-50 transition-all active:scale-90">
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+    </button>
+
+    <!-- VOLUNTEER MODAL -->
+    <div id="volunteer-modal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[999]">
+        <div class="bg-white rounded-3xl max-w-lg w-full mx-4 overflow-hidden">
+            <div class="px-8 pt-8 pb-4">
+                <div class="flex justify-between items-center">
+                    <div class="font-semibold text-2xl">Volunteer with EcoGuard</div>
+                    <button onclick="hideVolunteerModal()" class="text-3xl leading-none text-zinc-400 hover:text-zinc-600">×</button>
+                </div>
+                <p class="text-zinc-500 mt-2">Tell us where you are and what you're passionate about.</p>
+            </div>
+            
+            <div class="px-8 pb-8 space-y-6">
+                <div>
+                    <label class="block text-xs font-medium text-zinc-500 mb-2">YOUR CITY / REGION</label>
+                    <input type="text" id="city-input" placeholder="San Francisco, CA" 
+                           class="w-full border border-zinc-300 focus:border-emerald-500 rounded-2xl px-6 py-5 outline-none">
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-medium text-zinc-500 mb-2">INTERESTS (select all that apply)</label>
+                    <div class="flex flex-wrap gap-3">
+                        <div onclick="this.classList.toggle('bg-emerald-100')" 
+                             class="cursor-pointer text-sm border border-zinc-200 hover:border-emerald-300 px-5 py-3 rounded-3xl transition-colors">Tree Planting</div>
+                        <div onclick="this.classList.toggle('bg-emerald-100')" 
+                             class="cursor-pointer text-sm border border-zinc-200 hover:border-emerald-300 px-5 py-3 rounded-3xl transition-colors">Beach Cleanups</div>
+                        <div onclick="this.classList.toggle('bg-emerald-100')" 
+                             class="cursor-pointer text-sm border border-zinc-200 hover:border-emerald-300 px-5 py-3 rounded-3xl transition-colors">Policy Advocacy</div>
+                        <div onclick="this.classList.toggle('bg-emerald-100')" 
+                             class="cursor-pointer text-sm border border-zinc-200 hover:border-emerald-300 px-5 py-3 rounded-3xl transition-colors">Education</div>
+                    </div>
+                </div>
+                
+                <button onclick="submitVolunteer()" 
+                        class="w-full bg-emerald-600 text-white py-6 rounded-3xl font-semibold">
+                    FIND OPPORTUNITIES NEAR ME
+                </button>
+            </div>
+            
+            <div class="bg-zinc-50 px-8 py-6 text-xs text-zinc-400 border-t">
+                We respect your time. You’ll only receive relevant opportunities.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script already loaded
+        
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden')
+        }
+        
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu')
+            menu.classList.toggle('hidden')
+        })
+        
+        // Counter animation
+        function animateCounter(id, start, end, duration, suffix = '') {
+            let startTimestamp = null
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1)
+                const value = Math.floor(progress * (end - start) + start)
+                document.getElementById(id).textContent = value.toLocaleString('en-US') + suffix
+                if (progress < 1) {
+                    window.requestAnimationFrame(step)
+                } else {
+                    document.getElementById(id).textContent = end.toLocaleString('en-US') + suffix
+                }
+            }
+            window.requestAnimationFrame(step)
+        }
+        
+        // Trigger counters when scrolled into view
+        function startCounters() {
+            const impactSection = document.getElementById('impact')
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    animateCounter('stat1', 1200000, 1420000, 2200)
+                    animateCounter('stat2', 142000, 184920, 1800)
+                    animateCounter('stat3', 312, 412, 1600)
+                    animateCounter('stat4', 6200000000, 8420000000, 2400, '')
+                    observer.disconnect()
+                }
+            }, { threshold: 0.6 })
+            observer.observe(impactSection)
+        }
+        
+        // Donate modal simulation
+        function donateNow() {
+            const amount = prompt("How much would you like to donate today? (suggested: $25, $50, $100)", "50")
+            if (amount) {
+                alert(`Thank you! $${amount} will go directly to frontline climate work. ❤️\n\n(In a real site this would open Stripe.)`)
+            }
+        }
+        
+        // Petition simulation
+        function signPetition(btn) {
+            btn.innerHTML = `
+                <i class="fa-solid fa-check"></i>
+                SIGNED! THANK YOU
+            `
+            btn.disabled = true
+            btn.classList.add('!bg-emerald-700')
+            
+            setTimeout(() => {
+                alert("Petition signed! Share with 3 friends to multiply impact.")
+            }, 800)
+        }
+        
+        // Newsletter
+        function subscribeNewsletter(e) {
+            e.preventDefault()
+            const email = document.getElementById('email-input').value
+            if (email) {
+                alert(`Thank you! ${email} has been added to the movement.\n\nWelcome aboard 🌍`)
+                document.getElementById('email-input').value = ''
+            }
+        }
+        
+        // Volunteer modal
+        function showVolunteerModal() {
+            document.getElementById('volunteer-modal').classList.remove('hidden')
+            document.getElementById('volunteer-modal').classList.add('flex')
+        }
+        
+        function hideVolunteerModal() {
+            const modal = document.getElementById('volunteer-modal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+        
+        function submitVolunteer() {
+            const city = document.getElementById('city-input').value || "your area"
+            hideVolunteerModal()
+            setTimeout(() => {
+                alert(`Thank you! We found 17 opportunities near ${city} this month.\n\nCheck your email for details.`)
+            }, 600)
+        }
+        
+        // Keyboard escape for modals
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape") {
+                const modal = document.getElementById('volunteer-modal')
+                if (!modal.classList.contains('hidden')) {
+                    hideVolunteerModal()
+                }
+            }
+        })
+        
+        // Initialize everything
+        window.onload = function() {
+            // Make sure Tailwind has processed
+            startCounters()
+            
+            // Add a little Material ripple simulation to all major buttons (visual only)
+            console.log('%cEcoGuard index.html ready. Copy this entire file as index.html and open in any browser.', 'color:#10b981; font-family:monospace')
+        }
+    </script>
+</body>
+</html>
